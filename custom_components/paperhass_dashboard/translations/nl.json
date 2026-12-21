@@ -1,0 +1,98 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PaperHass Dashboard",
+        "description": "De huisconfig voor het Thuis-ontwerp van PaperHass. Kies nu een taal en het weer; de rest later bij Configureren.",
+        "data": {
+          "language": "Taal",
+          "weather": "Weer"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "PaperHass Dashboard is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Wat wil je instellen?",
+        "menu_options": {
+          "general": "Algemeen",
+          "energy": "Energie",
+          "security": "Veiligheid",
+          "climate": "Klimaat",
+          "robot": "Robotstofzuiger",
+          "buttons": "Snelknoppen"
+        }
+      },
+      "general": {
+        "title": "Algemeen",
+        "description": "Taal, weer, buitentemperatuur en agenda.",
+        "data": {
+          "language": "Taal",
+          "weather": "Weer",
+          "outside_temperature": "Buitentemperatuur",
+          "calendars": "Agenda's"
+        }
+      },
+      "energy": {
+        "title": "Energie",
+        "description": "De pagina Energie en de tegel van het net.",
+        "data": {
+          "solar_power": "Vermogen zonnepanelen",
+          "home_power": "Verbruik van het huis",
+          "grid_power": "Net (negatief = naar het net)",
+          "battery_level": "Thuisbatterij (%)"
+        }
+      },
+      "security": {
+        "title": "Veiligheid",
+        "description": "Deuren, garage en buitenlicht (pagina Veiligheid en statustegels).",
+        "data": {
+          "front_door": "Voordeur",
+          "doors": "Andere deuren en ramen",
+          "garage": "Garagepoort",
+          "door_light": "Licht aan de deur"
+        }
+      },
+      "climate": {
+        "title": "Klimaat",
+        "description": "Verwarmingszones op de pagina Klimaat. Kamertemperaturen worden zelf gezocht.",
+        "data": {
+          "climate_zones": "Verwarmingszones"
+        }
+      },
+      "robot": {
+        "title": "Robotstofzuiger",
+        "description": "De robotkaart op het startscherm.",
+        "data": {
+          "vacuum": "Robotstofzuiger",
+          "vacuum_battery": "Batterij van de robot (leeg: zelf gezocht)"
+        }
+      },
+      "buttons": {
+        "title": "Snelknoppen",
+        "description": "Scripts en scènes als knoppen op het startscherm.",
+        "data": {
+          "buttons": "Snelknoppen (scripts en scènes)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "en": "English",
+        "nl": "Nederlands"
+      }
+    }
+  },
+  "issues": {
+    "thuis_app_loaded": {
+      "title": "De Thuis-app is geïnstalleerd",
+      "description": "De volledige Thuis-app (thuis_app) is geladen en geeft PaperHass al zijn huisconfig. PaperHass Dashboard doet niets zolang die er is: verwijder een van de twee."
+    }
+  }
+}

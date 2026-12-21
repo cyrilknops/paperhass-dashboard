@@ -1,0 +1,18 @@
+{
+  "domain": "paperhass_dashboard",
+  "name": "PaperHass Dashboard",
+  "codeowners": [
+    "@cyrilknops"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/cyrilknops/paperhass-dashboard",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/cyrilknops/paperhass-dashboard/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

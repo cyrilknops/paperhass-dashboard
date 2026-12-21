@@ -1,0 +1,98 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PaperHass Dashboard",
+        "description": "The house config for the Thuis design of PaperHass. Pick a language and the weather now; set the rest later under Configure.",
+        "data": {
+          "language": "Language",
+          "weather": "Weather"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "PaperHass Dashboard is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "What do you want to set?",
+        "menu_options": {
+          "general": "General",
+          "energy": "Energy",
+          "security": "Security",
+          "climate": "Climate",
+          "robot": "Robot vacuum",
+          "buttons": "Quick buttons"
+        }
+      },
+      "general": {
+        "title": "General",
+        "description": "Language, weather, outside temperature and agenda.",
+        "data": {
+          "language": "Language",
+          "weather": "Weather",
+          "outside_temperature": "Outside temperature",
+          "calendars": "Calendars for the agenda"
+        }
+      },
+      "energy": {
+        "title": "Energy",
+        "description": "The Energy page and the grid tile.",
+        "data": {
+          "solar_power": "Solar power",
+          "home_power": "House power use",
+          "grid_power": "Grid power (negative = to the grid)",
+          "battery_level": "Home battery level"
+        }
+      },
+      "security": {
+        "title": "Security",
+        "description": "Doors, garage and door light (Security page and status tiles).",
+        "data": {
+          "front_door": "Front door",
+          "doors": "Other doors and windows",
+          "garage": "Garage door",
+          "door_light": "Door light"
+        }
+      },
+      "climate": {
+        "title": "Climate",
+        "description": "Heating zones on the Climate page. Room temperatures are found by themselves.",
+        "data": {
+          "climate_zones": "Heating zones"
+        }
+      },
+      "robot": {
+        "title": "Robot vacuum",
+        "description": "The robot card on the home screen.",
+        "data": {
+          "vacuum": "Robot vacuum",
+          "vacuum_battery": "Robot battery (empty: found on the robot)"
+        }
+      },
+      "buttons": {
+        "title": "Quick buttons",
+        "description": "Scripts and scenes as buttons on the home screen.",
+        "data": {
+          "buttons": "Quick buttons (scripts and scenes)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "en": "English",
+        "nl": "Nederlands"
+      }
+    }
+  },
+  "issues": {
+    "thuis_app_loaded": {
+      "title": "The Thuis app is installed",
+      "description": "The full Thuis app (thuis_app) is loaded and already gives PaperHass its house config. PaperHass Dashboard does nothing while it is there: remove one of the two."
+    }
+  }
+}
