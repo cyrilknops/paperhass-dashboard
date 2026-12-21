@@ -89,11 +89,5 @@
         "nl": "Nederlands"
       }
     }
-  },
-  "issues": {
-    "thuis_app_loaded": {
-      "title": "De Thuis-app is geïnstalleerd",
-      "description": "De volledige Thuis-app (thuis_app) is geladen en geeft PaperHass al zijn huisconfig. PaperHass Dashboard doet niets zolang die er is: verwijder een van de twee."
-    }
   }
 }

@@ -89,11 +89,5 @@
         "nl": "Nederlands"
       }
     }
-  },
-  "issues": {
-    "thuis_app_loaded": {
-      "title": "The Thuis app is installed",
-      "description": "The full Thuis app (thuis_app) is loaded and already gives PaperHass its house config. PaperHass Dashboard does nothing while it is there: remove one of the two."
-    }
   }
 }

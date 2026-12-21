@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 DOMAIN = "paperhass_dashboard"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
-# PaperHass downloads the house config from this address (the path of the Thuis panel, so both work the same).
+# Our own address: always served, also next to the Thuis app (PaperHass 0.3.1+ lets you choose).
+OWN_URL = "/paperhass_dashboard/house.js"
+# The address of the Thuis panel, which PaperHass 0.3.0 reads: served only without the Thuis app.
 CONFIG_URL = "/thuis_app/thuis-app.js"
-# The full (private) Thuis app owns that address when it is loaded.
+# The full (private) Thuis app owns CONFIG_URL when it is there.
 THUIS_DOMAIN = "thuis_app"
+# Old repair notice (0.1.0): removed on setup.
 ISSUE_THUIS = "thuis_app_loaded"
 
 # PaperHass cuts the house config out between these two lines.

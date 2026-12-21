@@ -6,7 +6,9 @@ from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
 
-from custom_components.paperhass_dashboard.const import CONFIG_URL, DOMAIN, ISSUE_THUIS
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from custom_components.paperhass_dashboard.const import CONFIG_URL, DOMAIN, ISSUE_THUIS, OWN_URL
 
 
 async def _setup(hass: HomeAssistant) -> config_entries.ConfigEntry:
@@ -39,6 +41,9 @@ async def test_setup_options_and_view(hass: HomeAssistant, hass_client, hass_cli
 
     # the file needs the HA token
     assert (await (await hass_client_no_auth()).get(CONFIG_URL)).status == 401
+    assert (await (await hass_client_no_auth()).get(OWN_URL)).status == 401
+    own = await (await hass_client()).get(OWN_URL)
+    assert own.status == 200 and "paperhass-dashboard" in await own.text()
     resp = await (await hass_client()).get(CONFIG_URL)
     assert resp.status == 200 and resp.headers["Content-Type"].startswith("application/javascript")
     text = await resp.text()
@@ -61,8 +66,20 @@ async def test_only_one_entry(hass: HomeAssistant) -> None:
     assert result["type"] is FlowResultType.ABORT
 
 
-async def test_steps_aside_for_the_thuis_app(hass: HomeAssistant, hass_client) -> None:
+async def test_next_to_a_loaded_thuis_app(hass: HomeAssistant, hass_client) -> None:
     hass.config.components.add("thuis_app")
     await _setup(hass)
-    assert ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_THUIS) is not None
-    assert (await (await hass_client()).get(CONFIG_URL)).status == 404
+    client = await hass_client()
+    assert (await client.get(CONFIG_URL)).status == 404   # the Thuis app's address stays its own
+    resp = await client.get(OWN_URL)
+    assert resp.status == 200 and "paperhass-dashboard" in await resp.text()
+    assert ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_THUIS) is None
+
+
+async def test_thuis_entry_not_loaded_yet(hass: HomeAssistant, hass_client) -> None:
+    """HA may set us up before thuis_app (or its entry is disabled): its config entry is enough."""
+    MockConfigEntry(domain="thuis_app", title="Thuis", disabled_by=config_entries.ConfigEntryDisabler.USER).add_to_hass(hass)
+    await _setup(hass)
+    client = await hass_client()
+    assert (await client.get(CONFIG_URL)).status == 404
+    assert (await client.get(OWN_URL)).status == 200
