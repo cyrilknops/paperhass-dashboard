@@ -22,7 +22,7 @@ rooms, floors, lights and devices come from Home Assistant itself (areas and flo
 | Page | What it fills on the tablet |
 |---|---|
 | General | Language, weather, outside temperature, calendars for the agenda |
-| Energy | Solar, house use, grid (negative = to the grid), home battery % |
+| Energy | Solar, house use, grid (negative = to the grid), home battery % and its power (charging or discharging) |
 | Security | Front door, other doors and windows, garage door, door light |
 | Climate | Heating zones (room temperatures are found by themselves: a temperature sensor in each area) |
 | Robot vacuum | The robot card; *Whole house* starts `vacuum.start` |

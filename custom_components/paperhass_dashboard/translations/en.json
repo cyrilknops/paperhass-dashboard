@@ -44,7 +44,8 @@
           "solar_power": "Solar power",
           "home_power": "House power use",
           "grid_power": "Grid power (negative = to the grid)",
-          "battery_level": "Home battery level"
+          "battery_level": "Home battery level",
+          "battery_power": "Battery power (positive = charging)"
         }
       },
       "security": {

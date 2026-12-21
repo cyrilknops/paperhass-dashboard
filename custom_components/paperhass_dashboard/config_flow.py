@@ -13,6 +13,7 @@ from homeassistant.helpers import selector
 from .builder import language_of
 from .const import (
     CONF_BATTERY,
+    CONF_BATTERY_POWER,
     CONF_BUTTONS,
     CONF_CALENDARS,
     CONF_DOOR_LIGHT,
@@ -57,6 +58,7 @@ PAGES: dict[str, dict[str, Any]] = {
         CONF_HOME: _ent("sensor", "power"),
         CONF_GRID: _ent("sensor", "power"),
         CONF_BATTERY: _ent("sensor", "battery"),
+        CONF_BATTERY_POWER: _ent("sensor", "power"),
     },
     "security": {
         CONF_FRONT_DOOR: _ent("binary_sensor", ["door", "garage_door", "opening"]),

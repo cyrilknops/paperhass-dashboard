@@ -13,6 +13,7 @@ from .const import (
     BLOCK_END,
     BLOCK_START,
     CONF_BATTERY,
+    CONF_BATTERY_POWER,
     CONF_BUTTONS,
     CONF_CALENDARS,
     CONF_DOOR_LIGHT,
@@ -111,6 +112,7 @@ def build(options: dict[str, Any], lang: str, facts: dict[str, Any]) -> str:
         "grid": opt(CONF_GRID),
         "homeLoad": opt(CONF_HOME),
         "batt": opt(CONF_BATTERY),
+        "battPower": opt(CONF_BATTERY_POWER),  # positive = charging
         "garage": opt(CONF_GARAGE),
         "door": front,
         "doors": _pairs(doors, names),
