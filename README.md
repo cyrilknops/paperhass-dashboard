@@ -3,10 +3,11 @@
 The house config for the **Thuis** design of [PaperHass](https://github.com/cyrilknops/paperhass) (Home Assistant
 on the reMarkable), set up in Home Assistant with a form. You do not need the private Thuis app.
 
-![Thuis home screen on the reMarkable](https://raw.githubusercontent.com/cyrilknops/paperhass/main/docs/screenshots/thuis.png)
+![Thuis home screen on the reMarkable](https://raw.githubusercontent.com/cyrilknops/paperhass/main/docs/screenshots/thuis-en.png)
 
 PaperHass reads its home screen settings (weather, agenda, quick buttons, robot vacuum, doors …) from
-`/thuis_app/thuis-app.js` on your Home Assistant. This integration makes that file from the options you pick. The
+`/paperhass_dashboard/house.js` (and `/thuis_app/thuis-app.js`, for PaperHass 0.3.0) on your Home Assistant. This
+integration makes that file from the options you pick. The
 rooms, floors, lights and devices come from Home Assistant itself (areas and floors).
 
 ## Install
@@ -41,8 +42,9 @@ Tip: give your areas a floor and an icon in Home Assistant. The *Kamers* page gr
 - It holds only data: every name and entity id is written as JSON, never as code. PaperHass runs it in a sandboxed
   JavaScript engine without network or file access.
 - The address needs a Home Assistant token (the one PaperHass already uses).
-- If the full Thuis app (`thuis_app`) is installed too, this integration steps aside and shows a repair: PaperHass
-  then uses the Thuis app's file.
+- If the full Thuis app (`thuis_app`) is installed too, it keeps `/thuis_app/thuis-app.js` and this integration
+  serves only `/paperhass_dashboard/house.js`. PaperHass 0.3.1 and newer then show **Settings → House config** to
+  choose between the two (the Thuis app by default).
 
 ## Development
 

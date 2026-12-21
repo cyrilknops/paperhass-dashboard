@@ -23,6 +23,7 @@ from .const import (
     CONFIG_URL,
     DOMAIN,
     ISSUE_THUIS,
+    OWN_URL,
     THUIS_DOMAIN,
 )
 
@@ -31,20 +32,27 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 _VIEW = f"{DOMAIN}_view"
 
 
+def thuis_app_present(hass: HomeAssistant) -> bool:
+    """The Thuis app owns CONFIG_URL when it is loaded or has a config entry (also a disabled one:
+    its component still serves the panel files). Config entries are known before any setup, so
+    this does not depend on which integration HA sets up first."""
+    return THUIS_DOMAIN in hass.config.components or bool(
+        hass.config_entries.async_entries(THUIS_DOMAIN)
+    )
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    if THUIS_DOMAIN in hass.config.components:
-        # The full Thuis app serves this address already, and PaperHass uses that one.
-        ir.async_create_issue(
-            hass, DOMAIN, ISSUE_THUIS, is_fixable=False, severity=ir.IssueSeverity.WARNING,
-            translation_key=ISSUE_THUIS,
-        )
-        _LOGGER.warning("The Thuis app is loaded: PaperHass Dashboard does not serve %s", CONFIG_URL)
-        return True
-    ir.async_delete_issue(hass, DOMAIN, ISSUE_THUIS)
+    ir.async_delete_issue(hass, DOMAIN, ISSUE_THUIS)  # notice of 0.1.0; both together is fine now
     hass.data[DOMAIN] = entry.entry_id
-    if not hass.data.get(_VIEW):
-        hass.http.register_view(HouseConfigView())
-        hass.data[_VIEW] = True
+    views: set[str] = hass.data.setdefault(_VIEW, set())
+    if OWN_URL not in views:
+        hass.http.register_view(HouseConfigView(OWN_URL))
+        views.add(OWN_URL)
+    if thuis_app_present(hass):
+        _LOGGER.info("The Thuis app is there: PaperHass Dashboard serves only %s", OWN_URL)
+    elif CONFIG_URL not in views:
+        hass.http.register_view(HouseConfigView(CONFIG_URL))
+        views.add(CONFIG_URL)
     entry.async_on_unload(entry.add_update_listener(_updated))
     return True
 
@@ -109,11 +117,14 @@ def facts(hass: HomeAssistant, options: dict[str, Any]) -> dict[str, Any]:
 
 
 class HouseConfigView(HomeAssistantView):
-    """GET /thuis_app/thuis-app.js: the house config, with the HA token PaperHass already has."""
+    """GET the house config (OWN_URL, and CONFIG_URL without the Thuis app), with the HA token
+    PaperHass already has."""
 
-    url = CONFIG_URL
-    name = "api:paperhass_dashboard:config"
     requires_auth = True
+
+    def __init__(self, url: str) -> None:
+        self.url = url
+        self.name = "api:paperhass_dashboard:" + ("own" if url == OWN_URL else "config")
 
     async def get(self, request: web.Request) -> web.Response:
         hass: HomeAssistant = request.app["hass"]
