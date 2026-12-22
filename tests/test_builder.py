@@ -16,7 +16,7 @@ OPTIONS = {
     "battery_power": "sensor.battery_power",
 }
 FACTS = {
-    "names": {"script.all_off": 'All "off"', "vacuum.robot": "Robbie", "binary_sensor.back_door": "Back door"},
+    "names": {"script.all_off": 'All "off"', "vacuum.robot": "Robo", "binary_sensor.back_door": "Back door"},
     "icons": {"script.all_off": "mdi:power"},
     "robot_battery": "sensor.robot_battery",
     "room_temps": {"kitchen": "sensor.kitchen_temperature"},
@@ -51,7 +51,7 @@ def test_entities_doors_robot_buttons():
     assert e["doors"] == [["binary_sensor.front_door", "binary_sensor.front_door"], ["binary_sensor.back_door", "Back door"]]
     assert e["battPower"] == "sensor.battery_power"
     assert "grid" not in e and "garage" not in e  # not set: not in the file, so the tile is hidden
-    assert c["ROBOT"]["naam"] == "Robbie" and c["ROBOT"]["battery"] == "sensor.robot_battery"
+    assert c["ROBOT"]["naam"] == "Robo" and c["ROBOT"]["battery"] == "sensor.robot_battery"
     assert c["ROBOT"]["rooms"] == [["all", "Whole house", None, "mdi:home-outline"]]
     assert c["SNEL"] == [
         {"s": "script.all_off", "n": 'All "off"', "ic": "mdi:power"},
