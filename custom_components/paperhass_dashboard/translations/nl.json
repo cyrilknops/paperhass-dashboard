@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "PaperHass Dashboard",
-        "description": "De huisconfig voor het Thuis-ontwerp van PaperHass. Kies nu een taal en het weer; de rest later bij Configureren.",
+        "description": "De huisconfig voor het Dashboard-ontwerp van PaperHass. Kies nu een taal en het weer; de rest later bij Configureren.",
         "data": {
           "language": "Taal",
           "weather": "Weer"

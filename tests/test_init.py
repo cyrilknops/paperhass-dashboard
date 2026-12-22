@@ -3,12 +3,9 @@
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
-from custom_components.paperhass_dashboard.const import CONFIG_URL, DOMAIN, ISSUE_THUIS, OWN_URL
+from custom_components.paperhass_dashboard.const import DOMAIN, OWN_URL
 
 
 async def _setup(hass: HomeAssistant) -> config_entries.ConfigEntry:
@@ -40,13 +37,11 @@ async def test_setup_options_and_view(hass: HomeAssistant, hass_client, hass_cli
     assert entry.options["front_door"] == "binary_sensor.front"
 
     # the file needs the HA token
-    assert (await (await hass_client_no_auth()).get(CONFIG_URL)).status == 401
     assert (await (await hass_client_no_auth()).get(OWN_URL)).status == 401
     own = await (await hass_client()).get(OWN_URL)
     assert own.status == 200 and "paperhass-dashboard" in await own.text()
-    resp = await (await hass_client()).get(CONFIG_URL)
-    assert resp.status == 200 and resp.headers["Content-Type"].startswith("application/javascript")
-    text = await resp.text()
+    assert own.headers["Content-Type"].startswith("application/javascript")
+    text = await own.text()
     assert '"n": "All off"' in text and '"ic": "mdi:power"' in text
     assert '"doors": [["binary_sensor.front", "Front door"]]' in text and 'const LANG = "en";' in text
 
@@ -57,29 +52,10 @@ async def test_setup_options_and_view(hass: HomeAssistant, hass_client, hass_cli
     assert "buttons" not in entry.options and entry.options["front_door"] == "binary_sensor.front"
 
     assert await hass.config_entries.async_unload(entry.entry_id)
-    assert (await (await hass_client()).get(CONFIG_URL)).status == 404
+    assert (await (await hass_client()).get(OWN_URL)).status == 404
 
 
 async def test_only_one_entry(hass: HomeAssistant) -> None:
     await _setup(hass)
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     assert result["type"] is FlowResultType.ABORT
-
-
-async def test_next_to_a_loaded_thuis_app(hass: HomeAssistant, hass_client) -> None:
-    hass.config.components.add("thuis_app")
-    await _setup(hass)
-    client = await hass_client()
-    assert (await client.get(CONFIG_URL)).status == 404   # the Thuis app's address stays its own
-    resp = await client.get(OWN_URL)
-    assert resp.status == 200 and "paperhass-dashboard" in await resp.text()
-    assert ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_THUIS) is None
-
-
-async def test_thuis_entry_not_loaded_yet(hass: HomeAssistant, hass_client) -> None:
-    """HA may set us up before thuis_app (or its entry is disabled): its config entry is enough."""
-    MockConfigEntry(domain="thuis_app", title="Thuis", disabled_by=config_entries.ConfigEntryDisabler.USER).add_to_hass(hass)
-    await _setup(hass)
-    client = await hass_client()
-    assert (await client.get(CONFIG_URL)).status == 404
-    assert (await client.get(OWN_URL)).status == 200
